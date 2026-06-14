@@ -576,3 +576,5 @@ local function Palc(opts)
     vim.fn.winrestview(view)
 end
 vim.api.nvim_create_user_command("Palc", Palc, { range = true })
+
+vim.opt.matchpairs:append("<:>")
