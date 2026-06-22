@@ -72,6 +72,7 @@ bindsym $mod+Control+space sticky toggle
 bindsym $mod+space focus mode_toggle
 
 # focus the parent container
+# TODO: what do we even use this for
 bindsym $mod+a focus parent
 
 # focus the child container
