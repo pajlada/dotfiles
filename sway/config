@@ -124,9 +124,16 @@ bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. 
 mode "resize" {
     # normal speed
     bindsym h resize grow width 15 px
+    bindsym Down resize grow width 15 px
+
     bindsym j resize shrink height 15 px
+    bindsym Left resize shrink height 15 px
+
     bindsym k resize grow height 15 px
+    bindsym Up resize grow height 15 px
+
     bindsym l resize shrink width 15 px
+    bindsym Right resize shrink width 15 px
 
     # slow speed
     bindsym Shift+h resize grow width 1 px
