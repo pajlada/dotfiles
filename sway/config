@@ -149,6 +149,7 @@ mode "resize" {
 
 bindsym $mod+r mode "resize"
 
+# switch to passthrough mode with: swaymsg mode "passthrough"
 mode "passthrough" {
     bindsym $mod+Escape mode "default"
 }
