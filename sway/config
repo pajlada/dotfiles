@@ -156,10 +156,19 @@ mode "passthrough" {
 
 set $bar_background_color #000000
 bar {
+    position bottom
+
+# V from laptop
+# height 23
+
     swaybar_command swaybar
+
+    # TODO: Swap to swaystatus? or something else?
     status_command i3status
-# kinda system-specific
+
+    # kinda system-specific
     tray_output DP-2
+
     colors {
         background $bar_background_color
     }
