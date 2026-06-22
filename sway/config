@@ -236,6 +236,24 @@ bindsym $mod+ctrl+shift+o exec zz-grim-current-window - | wl-copy
 # mod+ctrl+shift+i: Request region of the currently selected window, then start recording it. Recording stops when the user clicks the dunst notification, after which the path to the file (for easy pasting into things like Discord) is saved to the clipboard
 bindsym $mod+ctrl+shift+i exec zz-wf-recorder-current-window | wl-copy -t text/uri-list
 
+# laptop bindings
+# Raise volume media button: Raise volume by 5%, then output current volume to wob
+bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5% && pactl get-sink-volume @DEFAULT_SINK@ | head -n 1| awk '{print substr($5, 1, length($5)-1)}' > $WOBSOCK
+# Lower volume media button: Lower volume by 5%, then output current volume to wob
+bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5% && pactl get-sink-volume @DEFAULT_SINK@ | head -n 1 | awk '{print substr($5, 1, length($5)-1)}' > $WOBSOCK
+
+# Mute output media button: Mute default output
+bindsym XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
+# Mute mic media button: Mute default microphone
+bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%- | sed -En 's/.*\(([0-9]+)%\).*/\1/p' > $WOBSOCK
+bindsym XF86MonBrightnessUp exec brightnessctl set +5% | sed -En 's/.*\(([0-9]+)%\).*/\1/p' > $WOBSOCK
+
+bindsym XF86AudioPlay exec playerctl play-pause
+bindsym XF86AudioNext exec playerctl next
+bindsym XF86AudioPrev exec playerctl previous
+
 # include /etc/sway/config.d/*
 # from /etc/sway/config.d/50-systemd-user.conf
 # sway does not set DISPLAY/WAYLAND_DISPLAY in the systemd user environment
