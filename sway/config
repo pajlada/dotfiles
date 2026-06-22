@@ -4,6 +4,9 @@ set $mod Mod4
 set $font_name pango:Liberation Mono:monospace
 set $font_size 10
 
+# I use wob on my laptop for things like volume indicator
+set $WOBSOCK $XDG_RUNTIME_DIR/wob.sock
+
 font $font_name $font_size
 
 # Use Mouse+$mod to drag floating windows to their wanted position
