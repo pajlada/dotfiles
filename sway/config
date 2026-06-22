@@ -260,6 +260,7 @@ input type:keyboard {
     repeat_delay 175
     repeat_rate 50
 
+    xkb_options caps:escape
     xkb_file /home/pajlada/git/dotfiles/us-with-swedish-characters.xkb
 }
 
