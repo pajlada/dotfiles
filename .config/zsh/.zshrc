@@ -103,6 +103,9 @@ setopt IGNORE_EOF
 autoload -U select-word-style
 select-word-style bash
 
+# hide sway's "Proprietary GPU drivers are not supported by sway" warning.
+export SWAY_UNSUPPORTED_GPU=true
+
 # Application configs. maybe this should go in another file at some point?
 export BC_ENV_ARGS="-l $HOME/.config/bc/config"
 export ANSIBLE_NOCOWS=1
