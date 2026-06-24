@@ -279,7 +279,7 @@ input type:keyboard {
     repeat_rate 50
 
     xkb_options caps:escape
-    xkb_file /home/pajlada/git/dotfiles/us-with-swedish-characters.xkb
+    xkb_file $HOME/git/dotfiles/us-with-swedish-characters.xkb
 }
 
 input type:pointer {
