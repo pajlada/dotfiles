@@ -99,11 +99,22 @@ require("lazy").setup({
         },
         {
             "williamboman/mason.nvim",
-            opts = {
-                ensure_installed = {
-                    "tinymist",
-                },
-            },
+            config = function()
+                require("mason").setup()
+                local registry = require("mason-registry")
+                registry.refresh(function()
+                    local ensure_installed = { "tinymist", "prettierd" }
+                    for _, name in ipairs(ensure_installed) do
+                        local pkg = registry.get_package(name)
+                        if not pkg:is_installed() then
+                            print("Installing " .. name)
+                            pkg:install()
+                        else
+                            -- print(name .. " is already installed")
+                        end
+                    end
+                end)
+            end,
         },
 
         -- Highlighting
@@ -317,6 +328,27 @@ require("lazy").setup({
             "izocha/graphviz.nvim",
             ft = { "dot" },
             config = true,
+        },
+
+        {
+            "stevearc/conform.nvim",
+            opts = {
+                formatters_by_ft = {
+                    javascript = { "prettierd" },
+                    javascriptreact = { "prettierd" },
+                    typescript = { "prettierd" },
+                    typescriptreact = { "prettierd" },
+                    css = { "prettierd" },
+                    html = { "prettierd" },
+                    json = { "prettierd" },
+                    yaml = { "prettierd" },
+                    markdown = { "prettierd" },
+                },
+                format_on_save = {
+                    timeout_ms = 2000,
+                    lsp_format = "fallback",
+                },
+            },
         },
     },
     defaults = {
