@@ -1,0 +1,5 @@
+#!/bin/sh
+
+echo "68h"
+
+wa 68h from now
