@@ -161,7 +161,7 @@ bar {
 # V from laptop
 # height 23
 
-    swaybar_command swaybar
+    swaybar_command waybar
 
     # TODO: Swap to swaystatus? or something else?
     status_command i3status

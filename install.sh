@@ -70,6 +70,8 @@ make_home_symlink ".config/git"
 
 make_home_symlink ".config/systemd/user/foot-server.service"
 
+make_home_symlink ".config/waybar"
+
 # Bulk install various dotfiles
 dotfiles=".gitconfig .Xmodmap .gdbinit .tmux.conf"
 for dotfile in $dotfiles; do

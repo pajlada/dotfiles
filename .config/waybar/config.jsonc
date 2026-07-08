@@ -1,0 +1,127 @@
+// -*- mode: jsonc -*-
+[{
+    "position": "bottom",
+    "height": 25,
+    "spacing": 4,
+
+    "modules-left": [
+        "sway/workspaces",
+        "sway/mode"
+    ],
+    "modules-center": [
+        "sway/window"
+    ],
+    "modules-right": [
+        "custom/cmus",
+        "memory",
+        "disk",
+        "network",
+        "battery#bat0",
+        "battery#bat1",
+        "battery#bat2",
+        "load",
+        "clock",
+        "tray"
+    ],
+
+    "load": {
+        "format": "{load1:0.2f}"
+    },
+    "disk": {
+        "path": "/",
+        "format": "/ {free}"
+    },
+     "sway/workspaces": {
+          "enable-bar-scroll": true,
+          "disable-scroll-wraparound": true
+      },
+    "sway/mode": {
+        "format": "<span style=\"italic\">{}</span>"
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 10
+    },
+    "clock": {
+        "format": "{:%a %Y-%m-%d %T}",
+        "interval": 1,
+        "tooltip": false
+    },
+    "memory": {
+        "interval": 5,
+        "format": "{used:0.1f}G / {total:0.1f}G"
+    },
+    "battery#bat0": {
+        "bat": "hidpp_battery_0",
+        "states": {
+            "good": 90,
+            "warning": 30,
+            "critical": 15
+        },
+        "format-good": "{capacity}% {icon}",
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ⚡",
+        "format-plugged": "{capacity}% ",
+        "format-icons": ["🔋", "🔋", "🔋", "🔋", "🔋"]
+    },
+    "battery#bat1": {
+        "bat": "hidpp_battery_1",
+        "states": {
+            "good": 90,
+            "warning": 30,
+            "critical": 15
+        },
+        "format-good": "{capacity}% {icon}",
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ⚡",
+        "format-plugged": "{capacity}% ",
+        "format-icons": ["🔋", "🔋", "🔋", "🔋", "🔋"]
+
+    },
+    "battery#bat2": {
+        "bat": "hidpp_battery_2",
+        "states": {
+            "good": 90,
+            "warning": 30,
+            "critical": 15
+        },
+        "format-good": "{capacity}% {icon}",
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ⚡",
+        "format-plugged": "{capacity}% ",
+        "format-icons": ["🔋", "🔋", "🔋", "🔋", "🔋"]
+    },
+    "battery#bat3": {
+        "bat": "hidpp_battery_3",
+        "states": {
+            "good": 90,
+            "warning": 30,
+            "critical": 15
+        },
+        "format-good": "{capacity}% {icon}",
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ⚡",
+        "format-plugged": "{capacity}% ",
+        "format-icons": ["🔋", "🔋", "🔋", "🔋", "🔋"]
+    },
+    "network": {
+        "format-wifi": "{essid} ({signalStrength}%)",
+        "format-ethernet": "{ipaddr}",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "format-linked": "{ifname} (No IP)",
+        "format-disconnected": "Disconnected",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+    },
+    "custom/cmus": {
+        "format": "♪ {text}",
+        "interval": 10,
+        "exec": "cmus-remote -C \"format_print '%F'\"",
+        "exec-if": "pgrep cmus",
+        "on-click": "cmus-remote -u",
+        "escape": true
+    }
+}]
