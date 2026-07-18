@@ -64,8 +64,6 @@ make_home_symlink ".config/bc"
 make_home_symlink ".config/nvim"
 make_home_symlink ".config/foot"
 
-make_home_symlink ".config/parcellite"
-
 make_home_symlink ".config/git"
 
 make_home_symlink ".config/systemd/user/foot-server.service"
