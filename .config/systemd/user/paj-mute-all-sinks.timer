@@ -1,0 +1,10 @@
+[Unit]
+Description=mute all sinks timer
+
+[Timer]
+OnStartupSec=15s
+OnUnitActiveSec=30min
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

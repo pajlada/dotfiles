@@ -1,0 +1,7 @@
+[Unit]
+Description=mute all sinks
+After=pulseaudio.service pipewire-pulse.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/git/dotfiles/scripts/paj-mute-all-sinks
