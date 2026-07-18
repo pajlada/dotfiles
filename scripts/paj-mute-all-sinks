@@ -1,0 +1,19 @@
+#!/bin/sh
+
+set -eu
+
+if ! command -v pactl >/dev/null 2>&1; then
+    echo "pactl not found" >&2
+    exit 127
+fi
+
+sinks="$(pactl list short sinks)"
+
+if [ -z "$sinks" ]; then
+    exit 0
+fi
+
+printf '%s\n' "$sinks" | cut -f1 | while IFS= read -r sink; do
+    pactl set-sink-mute "$sink" 1
+    # pactl set-sink-volume "$sink" 0%
+done
