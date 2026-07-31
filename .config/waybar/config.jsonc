@@ -16,6 +16,7 @@
         "memory",
         "disk",
         "network",
+        "battery#laptop",
         "battery#bat0",
         "battery#bat1",
         "battery#bat2",
@@ -50,6 +51,20 @@
     "memory": {
         "interval": 5,
         "format": "{used:0.1f}G / {total:0.1f}G"
+    },
+    "battery#laptop": {
+        "bat": "BAT0",
+        "states": {
+            "good": 90,
+            "warning": 30,
+            "critical": 15
+        },
+        "format-good": "{capacity}% {icon}",
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ⚡",
+        "format-plugged": "{capacity}% ",
+        "format-icons": ["🔋", "🔋", "🔋", "🔋", "🔋"]
     },
     "battery#bat0": {
         "bat": "hidpp_battery_0",
