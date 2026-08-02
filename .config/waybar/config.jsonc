@@ -39,6 +39,9 @@
     "sway/mode": {
         "format": "<span style=\"italic\">{}</span>"
     },
+    "sway/window": {
+        "max-length": 50
+    },
     "tray": {
         "icon-size": 16,
         "spacing": 10
@@ -133,6 +136,7 @@
     },
     "custom/cmus": {
         "format": "♪ {text}",
+        "max-length": 150,
         "interval": 1,
         "exec": "cmus-remote -C \"format_print '%F'\"",
         "exec-if": "pgrep cmus",
