@@ -153,4 +153,7 @@ export CMAKE_COLOR_DIAGNOSTICS="ON"
 # fixes runelite not scaling correctly on sway
 export _JAVA_AWT_WM_NONREPARENTING=1
 
+# output on failure in ctest
+export CTEST_OUTPUT_ON_FAILURE=1
+
 # zprof
