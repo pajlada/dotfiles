@@ -66,7 +66,9 @@ if [ -n "$_message" ]; then
     printf "%s\n" "$_message"
 fi
 for ((i=duration_secs; i>0; i--)); do
-    printf "\r%02d:%02d remaining" $((i / 60)) $((i % 60))
+    _d="$(printf "%02d:%02d" $((i / 60)) $((i % 60)))"
+    printf "\r%s remaining" "$_d"
+    [ -n "$TMUX_PANE" ] && tmux rename-window -t "$TMUX_PANE" "$_d"
     sleep 1
 done
 
@@ -80,6 +82,7 @@ while true; do
     else
         echo "[$(date +'%H:%M:%S')] $_message"
     fi
+    [ -n "$TMUX_PANE" ] && tmux rename-window -t "$TMUX_PANE" '!!!'
     play_note
     sleep 2
 
