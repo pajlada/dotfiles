@@ -265,6 +265,7 @@ bindsym $mod+ctrl+shift+o exec zz-grim-current-window - | wl-copy
 
 # mod+ctrl+shift+i: Request region of the currently selected window, then start recording it. Recording stops when the user clicks the dunst notification, after which the path to the file (for easy pasting into things like Discord) is saved to the clipboard
 bindsym $mod+ctrl+shift+i exec zz-wf-recorder-current-window | wl-copy -t text/uri-list
+bindsym $mod+ctrl+i exec zz-wf-recorder-region | wl-copy -t text/uri-list
 
 # laptop bindings
 # Raise volume media button: Raise volume by 5%, then output current volume to wob
