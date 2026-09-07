@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+GH_TOKEN="$(gh auth token)"
+export GH_TOKEN
+
 approve_and_auto_merge() {
     local PR="$1"
     PR_NUMBER="$(echo "$PR" | jq -r '.number')"
