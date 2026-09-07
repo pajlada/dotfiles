@@ -324,3 +324,6 @@ exec swayidle \
 
 # bindsym Any+XF86Tools exec --no-startup-id /opt/pajlada-dotfiles/ptt.sh down
 # bindsym --release Any+XF86Tools exec --no-startup-id /opt/pajlada-dotfiles/ptt.sh up
+
+for_window [title="KeePassXC -  Access Request"] floating enable
+for_window [title="KeePassXC - Access Request"] floating enable
