@@ -2,53 +2,15 @@
 
 # Script made together with zneix
 
-shopt -s lastpipe
-
-found_virtual="0"
-virtual_name="virtual1"
-virtual_source_index="NOT_FOUND"
-headphones_name="alsa_output.usb-Burr-Brown_from_TI_USB_Audio_CODEC-00.analog-stereo-output"
-headphones_sink_index="NOT_FOUND"
-
-pactl list sinks short | while read -r sink_data; do
-    sink_index=$(echo "$sink_data" | cut -f1 )
-    sink_name=$(echo "$sink_data" | cut -f2 )
-    if [ "$sink_name" = "$virtual_name" ]; then
-        found_virtual="1"
-    fi
-
-    if [ "$sink_name" = "$headphones_name" ]; then
-        headphones_sink_index="$sink_index"
-    fi
-done
-
-if [ "$headphones_sink_index" = "NOT_FOUND" ]; then
-    echo "unable to find headphones with name '$headphones_name'"
-    exit 1
-fi
-
-if [ "$found_virtual" = "0" ]; then
-    >&2 echo "Creating null sink named '$virtual_name'"
-    # Create virtual null-sink
-    pactl load-module module-null-sink sink_name="$virtual_name" sink_properties="device.description=Loopback-$virtual_name"
-
-    # Find out index of just-created null-sink's monitor source
-    pactl list sources short | while read -r source_data; do
-        source_index=$(echo "$source_data" | cut -f1 )
-        source_name=$(echo "$source_data" | cut -f2 )
-        if [ "$source_name" = "$virtual_name.monitor" ]; then
-            virtual_source_index="$source_index"
-        fi
-    done
-
-    if [ "$virtual_source_index" = "NOT_FOUND" ]; then
-        echo "unable to find just-created virtual sink ??"
-        exit 1
-    fi
-
-    # Loopback virtual1 to your headphones
-    pactl load-module module-loopback source="$virtual_source_index" sink="$headphones_sink_index"
-
-    # Set virtual1 as default sink
-    pactl set-default-sink virtual1
-fi
+pw-loopback --name vsink \
+  --capture-props='{
+    node.name = "headphones_sink_input"
+    node.description = "vsink"
+    media.class = "Audio/Sink"
+    audio.position = [ FL FR ]
+  }' \
+  --playback-props='{
+    node.name = "headphones_sink_output"
+    target.object = "Headphones"
+    node.passive = true
+  }'
