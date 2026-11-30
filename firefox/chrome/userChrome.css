@@ -1,9 +1,24 @@
 /* Hide Tab Close buttons */
 .tabbrowser-tab .tab-close-button {
-    visibility: collapse !important;
+  visibility: collapse !important;
 }
 
 /* Show bookmark bar despite being in fullscreen */
 :root[inFullscreen] #PersonalToolbar {
-    visibility: visible !important;
+  visibility: visible !important;
+}
+
+:root:not([theme-image-in-toolbox]) body,
+:root[theme-image-in-toolbox] #navigator-toolbox,
+.browserContainer > findbar {
+  background-image: none !important;
+}
+
+.urlbarView-background {
+  box-shadow: none !important;
+}
+
+/* Disable rounded corners */
+:root {
+  --border-radius-medium: var(--border-radius-small, 4px) !important;
 }
