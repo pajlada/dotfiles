@@ -150,6 +150,9 @@ fi
 # Ensure CMake always outputs color diagnostics. Especially useful when building with Ninja
 export CMAKE_COLOR_DIAGNOSTICS="ON"
 
+# Default to exporting a compile_commands.json file for CMake projects
+export CMAKE_EXPORT_COMPILE_COMMANDS="ON"
+
 # fixes runelite not scaling correctly on sway
 export _JAVA_AWT_WM_NONREPARENTING=1
 
