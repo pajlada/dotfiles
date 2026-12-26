@@ -11,9 +11,20 @@ approve_and_auto_merge() {
         echo "No PR number or title found for '$PR', exiting"
         exit
     fi
-    echo "Approving $PR_TITLE ($PR_NUMBER)";
-    gh pr review --approve "$PR_NUMBER"
-    sleep 2
+    # TODO: Only approve if the latest commit in the PR passed all CI checks
+    # gh pr view 206 --json statusCheckRollup
+
+    # Check if the PR is already approved
+    local reviewed_status
+    reviewed_status="$(gh pr view "$PR_NUMBER" --json reviewDecision | jq -r '.reviewDecision')"
+    if [ "$reviewed_status" = "APPROVED" ]; then
+        # PR is already approved pajaDank
+        echo "$PR_TITLE ($PR_NUMBER) is already approved"
+    else
+        echo "Approving $PR_TITLE ($PR_NUMBER)";
+        gh pr review --approve "$PR_NUMBER"
+        sleep 2
+    fi
     echo "Auto-merging $PR_TITLE ($PR_NUMBER)";
     gh pr merge -s --auto "$PR_NUMBER"
 }
