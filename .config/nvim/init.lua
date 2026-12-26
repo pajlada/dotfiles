@@ -609,4 +609,24 @@ local function Palc(opts)
 end
 vim.api.nvim_create_user_command("Palc", Palc, { range = true })
 
+local function NewChangelog(opts)
+    vim.cmd("vert new pages/changelog/" .. opts.fargs[1] .. ".md.j2")
+    vim.api.nvim_paste(
+        string.format(
+            [[---
+title: Changelog - Chatterino v%s
+class: changelog
+---
+{%% include 'changelog/%s.j2' %%}]],
+            opts.fargs[1],
+            opts.fargs[1]
+        ),
+        false,
+        -1
+    )
+    vim.cmd("wq")
+    vim.cmd("hor new templates/changelog/" .. opts.fargs[1] .. ".j2")
+end
+vim.api.nvim_create_user_command("NewChangelog", NewChangelog, { range = false, nargs = 1 })
+
 vim.opt.matchpairs:append("<:>")
